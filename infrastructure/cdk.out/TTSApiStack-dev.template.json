@@ -1,0 +1,2719 @@
+{
+ "Resources": {
+  "TTSApiVPC660A6AD6": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/Resource"
+   }
+  },
+  "TTSApiVPCpublicSubnet1Subnet62BAE0DB": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/publicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet1/Subnet"
+   }
+  },
+  "TTSApiVPCpublicSubnet1RouteTable2D5E86BE": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/publicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet1/RouteTable"
+   }
+  },
+  "TTSApiVPCpublicSubnet1RouteTableAssociation028E8B30": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TTSApiVPCpublicSubnet1RouteTable2D5E86BE"
+    },
+    "SubnetId": {
+     "Ref": "TTSApiVPCpublicSubnet1Subnet62BAE0DB"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet1/RouteTableAssociation"
+   }
+  },
+  "TTSApiVPCpublicSubnet1DefaultRoute8D8E3105": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TTSApiVPCIGW2E2103C9"
+    },
+    "RouteTableId": {
+     "Ref": "TTSApiVPCpublicSubnet1RouteTable2D5E86BE"
+    }
+   },
+   "DependsOn": [
+    "TTSApiVPCVPCGW9F1BF411"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet1/DefaultRoute"
+   }
+  },
+  "TTSApiVPCpublicSubnet1EIP500D6369": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/publicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet1/EIP"
+   }
+  },
+  "TTSApiVPCpublicSubnet1NATGatewayE492D1C7": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "TTSApiVPCpublicSubnet1EIP500D6369",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "TTSApiVPCpublicSubnet1Subnet62BAE0DB"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/publicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "TTSApiVPCpublicSubnet1DefaultRoute8D8E3105",
+    "TTSApiVPCpublicSubnet1RouteTableAssociation028E8B30"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet1/NATGateway"
+   }
+  },
+  "TTSApiVPCpublicSubnet2SubnetCF1E7610": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.1.0/24",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/publicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet2/Subnet"
+   }
+  },
+  "TTSApiVPCpublicSubnet2RouteTableD1D51A6D": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/publicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet2/RouteTable"
+   }
+  },
+  "TTSApiVPCpublicSubnet2RouteTableAssociationB3702391": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TTSApiVPCpublicSubnet2RouteTableD1D51A6D"
+    },
+    "SubnetId": {
+     "Ref": "TTSApiVPCpublicSubnet2SubnetCF1E7610"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet2/RouteTableAssociation"
+   }
+  },
+  "TTSApiVPCpublicSubnet2DefaultRoute87627925": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "TTSApiVPCIGW2E2103C9"
+    },
+    "RouteTableId": {
+     "Ref": "TTSApiVPCpublicSubnet2RouteTableD1D51A6D"
+    }
+   },
+   "DependsOn": [
+    "TTSApiVPCVPCGW9F1BF411"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/publicSubnet2/DefaultRoute"
+   }
+  },
+  "TTSApiVPCprivateSubnet1Subnet719A190B": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.2.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/privateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet1/Subnet"
+   }
+  },
+  "TTSApiVPCprivateSubnet1RouteTable607EB6FA": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/privateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet1/RouteTable"
+   }
+  },
+  "TTSApiVPCprivateSubnet1RouteTableAssociation9AFA39C5": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TTSApiVPCprivateSubnet1RouteTable607EB6FA"
+    },
+    "SubnetId": {
+     "Ref": "TTSApiVPCprivateSubnet1Subnet719A190B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet1/RouteTableAssociation"
+   }
+  },
+  "TTSApiVPCprivateSubnet1DefaultRouteE74FFC82": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "TTSApiVPCpublicSubnet1NATGatewayE492D1C7"
+    },
+    "RouteTableId": {
+     "Ref": "TTSApiVPCprivateSubnet1RouteTable607EB6FA"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet1/DefaultRoute"
+   }
+  },
+  "TTSApiVPCprivateSubnet2SubnetFBA6E968": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.3.0/24",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/privateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet2/Subnet"
+   }
+  },
+  "TTSApiVPCprivateSubnet2RouteTable326B8C8C": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC/privateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet2/RouteTable"
+   }
+  },
+  "TTSApiVPCprivateSubnet2RouteTableAssociationFBA4496C": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "TTSApiVPCprivateSubnet2RouteTable326B8C8C"
+    },
+    "SubnetId": {
+     "Ref": "TTSApiVPCprivateSubnet2SubnetFBA6E968"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet2/RouteTableAssociation"
+   }
+  },
+  "TTSApiVPCprivateSubnet2DefaultRoute77F28D91": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "TTSApiVPCpublicSubnet1NATGatewayE492D1C7"
+    },
+    "RouteTableId": {
+     "Ref": "TTSApiVPCprivateSubnet2RouteTable326B8C8C"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/privateSubnet2/DefaultRoute"
+   }
+  },
+  "TTSApiVPCIGW2E2103C9": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "TTSApiStack-dev/TTSApiVPC"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/IGW"
+   }
+  },
+  "TTSApiVPCVPCGW9F1BF411": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "TTSApiVPCIGW2E2103C9"
+    },
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/VPCGW"
+   }
+  },
+  "TTSApiVPCRestrictDefaultSecurityGroupCustomResourceBE146E7E": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "TTSApiVPC660A6AD6",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "043309319786"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiVPC/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-east-1:043309319786:security-group/",
+             {
+              "Fn::GetAtt": [
+               "TTSApiVPC660A6AD6",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-043309319786-us-east-1",
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "TTSAudioBucket0916E73B": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketName": {
+     "Fn::Join": [
+      "",
+      [
+       "tts-audio-files-dev-",
+       {
+        "Ref": "AWS::AccountId"
+       }
+      ]
+     ]
+    },
+    "CorsConfiguration": {
+     "CorsRules": [
+      {
+       "AllowedHeaders": [
+        "*"
+       ],
+       "AllowedMethods": [
+        "GET"
+       ],
+       "AllowedOrigins": [
+        "*"
+       ],
+       "MaxAge": 3600
+      }
+     ]
+    },
+    "LifecycleConfiguration": {
+     "Rules": [
+      {
+       "ExpirationInDays": 30,
+       "Id": "DeleteOldAudioFiles",
+       "Status": "Enabled"
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSAudioBucket/Resource"
+   }
+  },
+  "TTSAudioBucketPolicy02F59E47": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "TTSAudioBucket0916E73B"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TTSAudioBucket0916E73B",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TTSAudioBucket0916E73B",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": {
+        "CanonicalUser": {
+         "Fn::GetAtt": [
+          "TTSAudioOAI743ECA3D",
+          "S3CanonicalUserId"
+         ]
+        }
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "TTSAudioBucket0916E73B",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSAudioBucket/Policy/Resource"
+   }
+  },
+  "TTSAudioBucketAutoDeleteObjectsCustomResource80D8146C": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "TTSAudioBucket0916E73B"
+    }
+   },
+   "DependsOn": [
+    "TTSAudioBucketPolicy02F59E47"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSAudioBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-043309319786-us-east-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "TTSAudioBucket0916E73B"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "TTSWebBucketD79D4654": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketName": {
+     "Fn::Join": [
+      "",
+      [
+       "tts-web-interface-dev-",
+       {
+        "Ref": "AWS::AccountId"
+       }
+      ]
+     ]
+    },
+    "CorsConfiguration": {
+     "CorsRules": [
+      {
+       "AllowedHeaders": [
+        "*"
+       ],
+       "AllowedMethods": [
+        "GET",
+        "HEAD"
+       ],
+       "AllowedOrigins": [
+        "*"
+       ],
+       "MaxAge": 3600
+      }
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": false,
+     "BlockPublicPolicy": false,
+     "IgnorePublicAcls": false,
+     "RestrictPublicBuckets": false
+    },
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     }
+    ],
+    "WebsiteConfiguration": {
+     "ErrorDocument": "index.html",
+     "IndexDocument": "index.html"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSWebBucket/Resource"
+   }
+  },
+  "TTSWebBucketPolicyA4880A18": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "TTSWebBucketD79D4654"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:GetObject",
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "TTSWebBucketD79D4654",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TTSWebBucketD79D4654",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TTSWebBucketD79D4654",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSWebBucket/Policy/Resource"
+   }
+  },
+  "TTSWebBucketAutoDeleteObjectsCustomResource1B407F2A": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "TTSWebBucketD79D4654"
+    }
+   },
+   "DependsOn": [
+    "TTSWebBucketPolicyA4880A18"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSWebBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "TTSAudioOAI743ECA3D": {
+   "Type": "AWS::CloudFront::CloudFrontOriginAccessIdentity",
+   "Properties": {
+    "CloudFrontOriginAccessIdentityConfig": {
+     "Comment": "OAI for TTS Audio Bucket - dev"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSAudioOAI/Resource"
+   }
+  },
+  "TTSDistributionBA5953A0": {
+   "Type": "AWS::CloudFront::Distribution",
+   "Properties": {
+    "DistributionConfig": {
+     "CacheBehaviors": [
+      {
+       "AllowedMethods": [
+        "GET",
+        "HEAD"
+       ],
+       "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+       "CachedMethods": [
+        "GET",
+        "HEAD"
+       ],
+       "Compress": true,
+       "PathPattern": "/audio/*",
+       "TargetOriginId": "TTSApiStackdevTTSDistributionOrigin202333F48",
+       "ViewerProtocolPolicy": "redirect-to-https"
+      }
+     ],
+     "Comment": "TTS Service CDN - dev",
+     "CustomErrorResponses": [
+      {
+       "ErrorCachingMinTTL": 0,
+       "ErrorCode": 404,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      }
+     ],
+     "DefaultCacheBehavior": {
+      "AllowedMethods": [
+       "GET",
+       "HEAD"
+      ],
+      "CachePolicyId": "4135ea2d-6df8-44a3-9df3-4b5a84be39ad",
+      "CachedMethods": [
+       "GET",
+       "HEAD"
+      ],
+      "Compress": true,
+      "TargetOriginId": "TTSApiStackdevTTSDistributionOrigin1386494E3",
+      "ViewerProtocolPolicy": "redirect-to-https"
+     },
+     "Enabled": true,
+     "HttpVersion": "http2",
+     "IPV6Enabled": true,
+     "Origins": [
+      {
+       "CustomOriginConfig": {
+        "OriginProtocolPolicy": "http-only",
+        "OriginSSLProtocols": [
+         "TLSv1.2"
+        ]
+       },
+       "DomainName": {
+        "Fn::Select": [
+         2,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::GetAtt": [
+             "TTSWebBucketD79D4654",
+             "WebsiteURL"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "Id": "TTSApiStackdevTTSDistributionOrigin1386494E3"
+      },
+      {
+       "DomainName": {
+        "Fn::GetAtt": [
+         "TTSAudioBucket0916E73B",
+         "RegionalDomainName"
+        ]
+       },
+       "Id": "TTSApiStackdevTTSDistributionOrigin202333F48",
+       "S3OriginConfig": {
+        "OriginAccessIdentity": {
+         "Fn::Join": [
+          "",
+          [
+           "origin-access-identity/cloudfront/",
+           {
+            "Ref": "TTSAudioOAI743ECA3D"
+           }
+          ]
+         ]
+        }
+       }
+      }
+     ],
+     "PriceClass": "PriceClass_100"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSDistribution/Resource"
+   }
+  },
+  "TTSCacheSubnetGroup": {
+   "Type": "AWS::ElastiCache::SubnetGroup",
+   "Properties": {
+    "Description": "Subnet group for TTS API cache",
+    "SubnetIds": [
+     {
+      "Ref": "TTSApiVPCprivateSubnet1Subnet719A190B"
+     },
+     {
+      "Ref": "TTSApiVPCprivateSubnet2SubnetFBA6E968"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSCacheSubnetGroup"
+   }
+  },
+  "TTSCacheSecurityGroupE57A9668": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for TTS API ElastiCache",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "255.255.255.255/32",
+      "Description": "Disallow all traffic",
+      "FromPort": 252,
+      "IpProtocol": "icmp",
+      "ToPort": 86
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSCacheSecurityGroup/Resource"
+   }
+  },
+  "TTSCacheSecurityGroupfromTTSApiStackdevTTSLambdaSecurityGroupCEBFF2A86379E50CE4A1": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow Lambda to connect to Redis",
+    "FromPort": 6379,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "TTSCacheSecurityGroupE57A9668",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "TTSLambdaSecurityGroup2B004236",
+      "GroupId"
+     ]
+    },
+    "ToPort": 6379
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSCacheSecurityGroup/from TTSApiStackdevTTSLambdaSecurityGroupCEBFF2A8:6379"
+   }
+  },
+  "TTSRedisCluster": {
+   "Type": "AWS::ElastiCache::CacheCluster",
+   "Properties": {
+    "CacheNodeType": "cache.t3.micro",
+    "CacheSubnetGroupName": {
+     "Ref": "TTSCacheSubnetGroup"
+    },
+    "Engine": "redis",
+    "NumCacheNodes": 1,
+    "Port": 6379,
+    "VpcSecurityGroupIds": [
+     {
+      "Fn::GetAtt": [
+       "TTSCacheSecurityGroupE57A9668",
+       "GroupId"
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSRedisCluster"
+   }
+  },
+  "TTSLambdaRole7CB0FE0E": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": [
+          "cloudwatch:GetMetricStatistics",
+          "cloudwatch:ListMetrics",
+          "cloudwatch:PutMetricData",
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents",
+          "polly:DescribeVoices",
+          "polly:SynthesizeSpeech",
+          "xray:PutTelemetryRecords",
+          "xray:PutTraceSegments"
+         ],
+         "Effect": "Allow",
+         "Resource": "*"
+        },
+        {
+         "Action": [
+          "s3:DeleteObject",
+          "s3:GetObject",
+          "s3:PutObject"
+         ],
+         "Effect": "Allow",
+         "Resource": {
+          "Fn::Join": [
+           "",
+           [
+            {
+             "Fn::GetAtt": [
+              "TTSAudioBucket0916E73B",
+              "Arn"
+             ]
+            },
+            "/*"
+           ]
+          ]
+         }
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "TTSServicePolicy"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaRole/Resource"
+   }
+  },
+  "TTSLambdaRoleDefaultPolicyE32B339C": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "xray:PutTelemetryRecords",
+        "xray:PutTraceSegments"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "TTSLambdaRoleDefaultPolicyE32B339C",
+    "Roles": [
+     {
+      "Ref": "TTSLambdaRole7CB0FE0E"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaRole/DefaultPolicy/Resource"
+   }
+  },
+  "TTSLambdaSecurityGroup2B004236": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for TTS API Lambda",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "TTSApiVPC660A6AD6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaSecurityGroup/Resource"
+   }
+  },
+  "TTSLambdaFunction9D2A3C48": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "ZipFile": "\n        exports.handler = async (event, context) => {\n          return {\n            statusCode: 200,\n            headers: {\n              'Content-Type': 'application/json',\n              'Access-Control-Allow-Origin': '*',\n              'Access-Control-Allow-Headers': 'Content-Type,X-Api-Key,Authorization',\n              'Access-Control-Allow-Methods': 'GET,POST,OPTIONS'\n            },\n            body: JSON.stringify({\n              success: true,\n              message: 'TTS API Service is running',\n              timestamp: new Date().toISOString(),\n              path: event.path,\n              method: event.httpMethod\n            })\n          };\n        };\n      "
+    },
+    "Environment": {
+     "Variables": {
+      "AUDIO_BUCKET_NAME": {
+       "Ref": "TTSAudioBucket0916E73B"
+      },
+      "CLOUDFRONT_DOMAIN": {
+       "Fn::GetAtt": [
+        "TTSDistributionBA5953A0",
+        "DomainName"
+       ]
+      },
+      "REDIS_ENDPOINT": {
+       "Fn::GetAtt": [
+        "TTSRedisCluster",
+        "RedisEndpoint.Address"
+       ]
+      },
+      "REDIS_PORT": {
+       "Fn::GetAtt": [
+        "TTSRedisCluster",
+        "RedisEndpoint.Port"
+       ]
+      },
+      "ENVIRONMENT": "dev",
+      "SERVICE_NAME": "tts-api-service",
+      "SERVICE_VERSION": "1.0.0",
+      "ENABLE_CLOUDWATCH_METRICS": "true",
+      "ENABLE_CLOUDWATCH_LOGS": "true",
+      "ENABLE_XRAY_TRACING": "true",
+      "CLOUDWATCH_NAMESPACE": "TTS/API"
+     }
+    },
+    "Handler": "index.handler",
+    "MemorySize": 1024,
+    "Role": {
+     "Fn::GetAtt": [
+      "TTSLambdaRole7CB0FE0E",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x",
+    "Timeout": 30,
+    "TracingConfig": {
+     "Mode": "Active"
+    },
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "TTSLambdaSecurityGroup2B004236",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": [
+      {
+       "Ref": "TTSApiVPCprivateSubnet1Subnet719A190B"
+      },
+      {
+       "Ref": "TTSApiVPCprivateSubnet2SubnetFBA6E968"
+      }
+     ]
+    }
+   },
+   "DependsOn": [
+    "TTSApiVPCprivateSubnet1DefaultRouteE74FFC82",
+    "TTSApiVPCprivateSubnet1RouteTableAssociation9AFA39C5",
+    "TTSApiVPCprivateSubnet2DefaultRoute77F28D91",
+    "TTSApiVPCprivateSubnet2RouteTableAssociationFBA4496C",
+    "TTSLambdaRoleDefaultPolicyE32B339C",
+    "TTSLambdaRole7CB0FE0E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaFunction/Resource"
+   }
+  },
+  "TTSLambdaFunctionLogRetention3CDFB01C": {
+   "Type": "Custom::LogRetention",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+      "Arn"
+     ]
+    },
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "TTSLambdaFunction9D2A3C48"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 7
+   },
+   "DependsOn": [
+    "TTSApiVPCprivateSubnet1DefaultRouteE74FFC82",
+    "TTSApiVPCprivateSubnet1RouteTableAssociation9AFA39C5",
+    "TTSApiVPCprivateSubnet2DefaultRoute77F28D91",
+    "TTSApiVPCprivateSubnet2RouteTableAssociationFBA4496C"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaFunction/LogRetention/Resource"
+   }
+  },
+  "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource"
+   }
+  },
+  "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:DeleteRetentionPolicy",
+        "logs:PutRetentionPolicy"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+    "Roles": [
+     {
+      "Ref": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Handler": "index.handler",
+    "Runtime": "nodejs22.x",
+    "Timeout": 900,
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-043309319786-us-east-1",
+     "S3Key": "2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d.zip"
+    },
+    "Role": {
+     "Fn::GetAtt": [
+      "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+    "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource",
+    "aws:asset:path": "asset.2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "TTSApi21666BA1": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "ApiKeySourceType": "HEADER",
+    "Description": "Text-to-Speech API Service",
+    "EndpointConfiguration": {
+     "Types": [
+      "REGIONAL"
+     ]
+    },
+    "Name": "TTS API - dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Resource"
+   }
+  },
+  "TTSApiCloudWatchRole27041B32": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/CloudWatchRole/Resource"
+   }
+  },
+  "TTSApiAccount44275B31": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "TTSApiCloudWatchRole27041B32",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "TTSApi21666BA1"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Account"
+   }
+  },
+  "TTSApiDeployment11B672C9f07cb1079813c1c8ff9aa75da04df0f2": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Text-to-Speech API Service",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "DependsOn": [
+    "TTSApihealthdetailedGET5CA2E969",
+    "TTSApihealthdetailedOPTIONS31963333",
+    "TTSApihealthdetailed7B2DD068",
+    "TTSApihealthGETC68B79F8",
+    "TTSApihealthOPTIONS8635776A",
+    "TTSApihealthD0214825",
+    "TTSApimetricsGET1E0FA67C",
+    "TTSApimetricsOPTIONS6F036E70",
+    "TTSApimetrics7A4D3F17",
+    "TTSApiOPTIONSF8FBE8B2",
+    "TTSApisynthesizeOPTIONSAC5924D6",
+    "TTSApisynthesizePOST1BBA89B0",
+    "TTSApisynthesize3AD98B4B",
+    "TTSRequestModel609CEF82",
+    "TTSRequestValidatorA7153E28"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "TTSApiDeploymentStageprodC787A0FC": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "TTSApiDeployment11B672C9f07cb1079813c1c8ff9aa75da04df0f2"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    },
+    "StageName": "prod"
+   },
+   "DependsOn": [
+    "TTSApiAccount44275B31"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "TTSApiOPTIONSF8FBE8B2": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "TTSApi21666BA1",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/OPTIONS/Resource"
+   }
+  },
+  "TTSApisynthesize3AD98B4B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TTSApi21666BA1",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "synthesize",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/synthesize/Resource"
+   }
+  },
+  "TTSApisynthesizeOPTIONSAC5924D6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TTSApisynthesize3AD98B4B"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/synthesize/OPTIONS/Resource"
+   }
+  },
+  "TTSApisynthesizePOSTApiPermissionTTSApiStackdevTTSApi30FEB367POSTsynthesize6576E6B4": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/",
+       {
+        "Ref": "TTSApiDeploymentStageprodC787A0FC"
+       },
+       "/POST/synthesize"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/synthesize/POST/ApiPermission.TTSApiStackdevTTSApi30FEB367.POST..synthesize"
+   }
+  },
+  "TTSApisynthesizePOSTApiPermissionTestTTSApiStackdevTTSApi30FEB367POSTsynthesize8BD02D40": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/test-invoke-stage/POST/synthesize"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/synthesize/POST/ApiPermission.Test.TTSApiStackdevTTSApi30FEB367.POST..synthesize"
+   }
+  },
+  "TTSApisynthesizePOST1BBA89B0": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": true,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "RequestTemplates": {
+      "application/json": "{ \"statusCode\": \"200\" }"
+     },
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TTSLambdaFunction9D2A3C48",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "RequestModels": {
+     "application/json": {
+      "Ref": "TTSRequestModel609CEF82"
+     }
+    },
+    "RequestValidatorId": {
+     "Ref": "TTSRequestValidatorA7153E28"
+    },
+    "ResourceId": {
+     "Ref": "TTSApisynthesize3AD98B4B"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/synthesize/POST/Resource"
+   }
+  },
+  "TTSApihealthD0214825": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TTSApi21666BA1",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "health",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/Resource"
+   }
+  },
+  "TTSApihealthOPTIONS8635776A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TTSApihealthD0214825"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/OPTIONS/Resource"
+   }
+  },
+  "TTSApihealthGETApiPermissionTTSApiStackdevTTSApi30FEB367GEThealth62365EF0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/",
+       {
+        "Ref": "TTSApiDeploymentStageprodC787A0FC"
+       },
+       "/GET/health"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/GET/ApiPermission.TTSApiStackdevTTSApi30FEB367.GET..health"
+   }
+  },
+  "TTSApihealthGETApiPermissionTestTTSApiStackdevTTSApi30FEB367GEThealth0F0C6B9A": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/test-invoke-stage/GET/health"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/GET/ApiPermission.Test.TTSApiStackdevTTSApi30FEB367.GET..health"
+   }
+  },
+  "TTSApihealthGETC68B79F8": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "RequestTemplates": {
+      "application/json": "{ \"statusCode\": \"200\" }"
+     },
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TTSLambdaFunction9D2A3C48",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TTSApihealthD0214825"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/GET/Resource"
+   }
+  },
+  "TTSApihealthdetailed7B2DD068": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "TTSApihealthD0214825"
+    },
+    "PathPart": "detailed",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/detailed/Resource"
+   }
+  },
+  "TTSApihealthdetailedOPTIONS31963333": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TTSApihealthdetailed7B2DD068"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/detailed/OPTIONS/Resource"
+   }
+  },
+  "TTSApihealthdetailedGETApiPermissionTTSApiStackdevTTSApi30FEB367GEThealthdetailed0E88A801": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/",
+       {
+        "Ref": "TTSApiDeploymentStageprodC787A0FC"
+       },
+       "/GET/health/detailed"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/detailed/GET/ApiPermission.TTSApiStackdevTTSApi30FEB367.GET..health.detailed"
+   }
+  },
+  "TTSApihealthdetailedGETApiPermissionTestTTSApiStackdevTTSApi30FEB367GEThealthdetailed107B325B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/test-invoke-stage/GET/health/detailed"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/detailed/GET/ApiPermission.Test.TTSApiStackdevTTSApi30FEB367.GET..health.detailed"
+   }
+  },
+  "TTSApihealthdetailedGET5CA2E969": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "RequestTemplates": {
+      "application/json": "{ \"statusCode\": \"200\" }"
+     },
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TTSLambdaFunction9D2A3C48",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TTSApihealthdetailed7B2DD068"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/health/detailed/GET/Resource"
+   }
+  },
+  "TTSApimetrics7A4D3F17": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "TTSApi21666BA1",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "metrics",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/metrics/Resource"
+   }
+  },
+  "TTSApimetricsOPTIONS6F036E70": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "TTSApimetrics7A4D3F17"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/metrics/OPTIONS/Resource"
+   }
+  },
+  "TTSApimetricsGETApiPermissionTTSApiStackdevTTSApi30FEB367GETmetrics98555ED1": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/",
+       {
+        "Ref": "TTSApiDeploymentStageprodC787A0FC"
+       },
+       "/GET/metrics"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/metrics/GET/ApiPermission.TTSApiStackdevTTSApi30FEB367.GET..metrics"
+   }
+  },
+  "TTSApimetricsGETApiPermissionTestTTSApiStackdevTTSApi30FEB367GETmetricsB6244A8F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "TTSLambdaFunction9D2A3C48",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:043309319786:",
+       {
+        "Ref": "TTSApi21666BA1"
+       },
+       "/test-invoke-stage/GET/metrics"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/metrics/GET/ApiPermission.Test.TTSApiStackdevTTSApi30FEB367.GET..metrics"
+   }
+  },
+  "TTSApimetricsGET1E0FA67C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "RequestTemplates": {
+      "application/json": "{ \"statusCode\": \"200\" }"
+     },
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "TTSLambdaFunction9D2A3C48",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "TTSApimetrics7A4D3F17"
+    },
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/metrics/GET/Resource"
+   }
+  },
+  "TTSRequestValidatorA7153E28": {
+   "Type": "AWS::ApiGateway::RequestValidator",
+   "Properties": {
+    "Name": "TTS Request Validator",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    },
+    "ValidateRequestBody": true,
+    "ValidateRequestParameters": true
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSRequestValidator/Resource"
+   }
+  },
+  "TTSRequestModel609CEF82": {
+   "Type": "AWS::ApiGateway::Model",
+   "Properties": {
+    "ContentType": "application/json",
+    "Name": "TTSRequest",
+    "RestApiId": {
+     "Ref": "TTSApi21666BA1"
+    },
+    "Schema": {
+     "$schema": "http://json-schema.org/draft-04/schema#",
+     "title": "TTS Request",
+     "type": "object",
+     "required": [
+      "text"
+     ],
+     "properties": {
+      "text": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 3000
+      },
+      "voice": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "neural",
+          "standard"
+         ]
+        },
+        "gender": {
+         "type": "string",
+         "enum": [
+          "male",
+          "female",
+          "neutral"
+         ]
+        },
+        "quality": {
+         "type": "string",
+         "enum": [
+          "low",
+          "medium",
+          "high"
+         ]
+        },
+        "tone": {
+         "type": "string",
+         "enum": [
+          "formal",
+          "casual",
+          "friendly",
+          "professional"
+         ]
+        },
+        "emotion": {
+         "type": "string",
+         "enum": [
+          "neutral",
+          "happy",
+          "sad",
+          "excited",
+          "calm"
+         ]
+        }
+       }
+      },
+      "output": {
+       "type": "object",
+       "properties": {
+        "format": {
+         "type": "string",
+         "enum": [
+          "mp3",
+          "wav",
+          "ogg"
+         ]
+        },
+        "delivery": {
+         "type": "string",
+         "enum": [
+          "link",
+          "stream"
+         ]
+        },
+        "quality": {
+         "type": "string",
+         "enum": [
+          "8kHz",
+          "16kHz",
+          "22kHz",
+          "44kHz"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSRequestModel/Resource"
+   }
+  },
+  "TTSUsagePlan0DEB3045": {
+   "Type": "AWS::ApiGateway::UsagePlan",
+   "Properties": {
+    "ApiStages": [
+     {
+      "ApiId": {
+       "Ref": "TTSApi21666BA1"
+      },
+      "Stage": {
+       "Ref": "TTSApiDeploymentStageprodC787A0FC"
+      },
+      "Throttle": {}
+     }
+    ],
+    "Description": "Usage plan for TTS API",
+    "Quota": {
+     "Limit": 10000,
+     "Period": "MONTH"
+    },
+    "Throttle": {
+     "BurstLimit": 200,
+     "RateLimit": 100
+    },
+    "UsagePlanName": "TTS API Usage Plan - dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSUsagePlan/Resource"
+   }
+  },
+  "TTSUsagePlanUsagePlanKeyResourceTTSApiStackdevTTSApiKeyB2B747669E8903E0": {
+   "Type": "AWS::ApiGateway::UsagePlanKey",
+   "Properties": {
+    "KeyId": {
+     "Ref": "TTSApiKey5392795D"
+    },
+    "KeyType": "API_KEY",
+    "UsagePlanId": {
+     "Ref": "TTSUsagePlan0DEB3045"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSUsagePlan/UsagePlanKeyResource:TTSApiStackdevTTSApiKeyB2B74766"
+   }
+  },
+  "TTSApiKey5392795D": {
+   "Type": "AWS::ApiGateway::ApiKey",
+   "Properties": {
+    "Description": "API Key for TTS Service - dev",
+    "Enabled": true,
+    "Name": "TTS-API-Key-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiKey/Resource"
+   }
+  },
+  "TTSApiDashboardE116AA66": {
+   "Type": "AWS::CloudWatch::Dashboard",
+   "Properties": {
+    "DashboardBody": {
+     "Fn::Join": [
+      "",
+      [
+       "{\"widgets\":[{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":0,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Total Requests (24h)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TTS/API\",\"RequestCount\",{\"period\":86400,\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":6,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Error Rate (%)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[{\"label\":\"(errors/requests)*100\",\"expression\":\"(errors/requests)*100\"}],[\"TTS/API\",\"ErrorCount\",{\"id\":\"errors\",\"visible\":false,\"stat\":\"Sum\"}],[\"TTS/API\",\"RequestCount\",{\"id\":\"requests\",\"visible\":false,\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":12,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Avg Latency (ms)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TTS/API\",\"RequestDuration\"]]}},{\"type\":\"metric\",\"width\":6,\"height\":6,\"x\":18,\"y\":0,\"properties\":{\"view\":\"singleValue\",\"title\":\"Cache Hit Rate (%)\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[{\"label\":\"(hits/(hits+misses))*100\",\"expression\":\"(hits/(hits+misses))*100\"}],[\"TTS/API\",\"CacheHit\",{\"id\":\"hits\",\"visible\":false,\"stat\":\"Sum\"}],[\"TTS/API\",\"CacheMiss\",{\"id\":\"misses\",\"visible\":false,\"stat\":\"Sum\"}]]}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Request Volume\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TTS/API\",\"RequestCount\",{\"label\":\"Total Requests\",\"stat\":\"Sum\"}],[\"TTS/API\",\"ErrorCount\",{\"label\":\"Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":6,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Response Times\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"TTS/API\",\"RequestDuration\",{\"label\":\"Average\"}],[\"TTS/API\",\"RequestDuration\",{\"label\":\"P95\",\"stat\":\"p95\"}],[\"TTS/API\",\"RequestDuration\",{\"label\":\"P99\",\"stat\":\"p99\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":0,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"Lambda Performance\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/Lambda\",\"Duration\",\"FunctionName\",\"",
+       {
+        "Ref": "TTSLambdaFunction9D2A3C48"
+       },
+       "\",{\"label\":\"Duration\"}],[\"AWS/Lambda\",\"Errors\",\"FunctionName\",\"",
+       {
+        "Ref": "TTSLambdaFunction9D2A3C48"
+       },
+       "\",{\"label\":\"Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{}}},{\"type\":\"metric\",\"width\":12,\"height\":6,\"x\":12,\"y\":12,\"properties\":{\"view\":\"timeSeries\",\"title\":\"API Gateway Metrics\",\"region\":\"",
+       {
+        "Ref": "AWS::Region"
+       },
+       "\",\"metrics\":[[\"AWS/ApiGateway\",\"Count\",\"ApiName\",\"TTS API - dev\",{\"label\":\"Requests\",\"stat\":\"Sum\"}],[\"AWS/ApiGateway\",\"4XXError\",\"ApiName\",\"TTS API - dev\",{\"label\":\"4XX Errors\",\"stat\":\"Sum\"}],[\"AWS/ApiGateway\",\"5XXError\",\"ApiName\",\"TTS API - dev\",{\"label\":\"5XX Errors\",\"stat\":\"Sum\"}]],\"yAxis\":{}}}]}"
+      ]
+     ]
+    },
+    "DashboardName": "TTS-API-Dashboard-dev"
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/TTSApiDashboard/Resource"
+   }
+  },
+  "HighErrorRateAlarm9E2FAEE9": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmDescription": "High error rate detected in TTS API",
+    "AlarmName": "TTS-API-HighErrorRate-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "EvaluationPeriods": 2,
+    "MetricName": "ErrorCount",
+    "Namespace": "TTS/API",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Threshold": 10
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/HighErrorRateAlarm/Resource"
+   }
+  },
+  "HighLatencyAlarm61213652": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmDescription": "High latency detected in TTS API",
+    "AlarmName": "TTS-API-HighLatency-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "EvaluationPeriods": 3,
+    "MetricName": "RequestDuration",
+    "Namespace": "TTS/API",
+    "Period": 300,
+    "Statistic": "Average",
+    "Threshold": 5000
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/HighLatencyAlarm/Resource"
+   }
+  },
+  "LambdaErrorAlarm646BFA4C": {
+   "Type": "AWS::CloudWatch::Alarm",
+   "Properties": {
+    "AlarmDescription": "Lambda function errors detected",
+    "AlarmName": "TTS-API-LambdaErrors-dev",
+    "ComparisonOperator": "GreaterThanThreshold",
+    "Dimensions": [
+     {
+      "Name": "FunctionName",
+      "Value": {
+       "Ref": "TTSLambdaFunction9D2A3C48"
+      }
+     }
+    ],
+    "EvaluationPeriods": 2,
+    "MetricName": "Errors",
+    "Namespace": "AWS/Lambda",
+    "Period": 300,
+    "Statistic": "Sum",
+    "Threshold": 5
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/LambdaErrorAlarm/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/31STW/bMAz9Lb2rWpduwK5ushbB1tVwtl4LWmYdNrLkiVSDwPB/HyQncTcUO/G9R1L80kIvPn7WVxew50vT7C4t1XrYCJidgj0/DWgWenjsjVo+u8dyqcpYWzKbWDuUpM2o8lHwJ9QWZ33WCmZvCIS8Owcn8HVdJvMD5A4E93BQZaBXEJwfXjvB4PAcMHVyZIUImG2HTtQGTQwkh7vgY597+K+wdm1A5lHxtR5uotlN1Y5oMqW3ZA6zfOQTuQHGURnrY/McvBM9PARqyRXGIPO6QSckOXmZYm5TzLsRK2IJVMfTct7yUaEFFjJgtqiH82bPMy2TY2kjC4ZREXR6qPx0g2znESY0Kgtd3YAebqMzp5JvcYmhI+Zc3PqW9XffViipWe8UXz8BMwrrIhkFPbXTKfRQIUvRU649w8IYH52oFfbWH/Kp0pAz2wi006fJoEL2MRhM+1X3KFvfJOcRnbzHIhOu8HdElkew1ID4MDn/0e59gza/lMEvhhZLC3nm98k3PKiip2TSHBkdL74HMVs9rIC3tYeQO5xJYSF0OSeBcXzTdWTx3btD/O0qg3+lBkPeQl512g65NuU8ROmjjMr5BvULf3hdfNJf9NXFCxNdhuiEOtTVZP8ACRsQmOIDAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "TTSApiStack-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "TTSApiEndpoint86CEF892": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TTSApi21666BA1"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TTSApiDeploymentStageprodC787A0FC"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiEndpoint": {
+   "Description": "TTS API Gateway endpoint URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TTSApi21666BA1"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TTSApiDeploymentStageprodC787A0FC"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiKeyId": {
+   "Description": "API Key ID for authentication",
+   "Value": {
+    "Ref": "TTSApiKey5392795D"
+   }
+  },
+  "AudioBucketName": {
+   "Description": "S3 bucket name for audio files",
+   "Value": {
+    "Ref": "TTSAudioBucket0916E73B"
+   }
+  },
+  "WebBucketName": {
+   "Description": "S3 bucket name for web interface",
+   "Value": {
+    "Ref": "TTSWebBucketD79D4654"
+   }
+  },
+  "CloudFrontDomain": {
+   "Description": "CloudFront distribution domain name",
+   "Value": {
+    "Fn::GetAtt": [
+     "TTSDistributionBA5953A0",
+     "DomainName"
+    ]
+   }
+  },
+  "WebInterfaceUrl": {
+   "Description": "Web interface URL for testing the API",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Fn::GetAtt": [
+        "TTSDistributionBA5953A0",
+        "DomainName"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "RedisEndpoint": {
+   "Description": "Redis cluster endpoint",
+   "Value": {
+    "Fn::GetAtt": [
+     "TTSRedisCluster",
+     "RedisEndpoint.Address"
+    ]
+   }
+  },
+  "DashboardUrl": {
+   "Description": "CloudWatch Dashboard URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "AWS::Region"
+      },
+      ".console.aws.amazon.com/cloudwatch/home?region=",
+      {
+       "Ref": "AWS::Region"
+      },
+      "#dashboards:name=",
+      {
+       "Ref": "TTSApiDashboardE116AA66"
+      }
+     ]
+    ]
+   }
+  },
+  "HealthCheckUrl": {
+   "Description": "Health check endpoint URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TTSApi21666BA1"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TTSApiDeploymentStageprodC787A0FC"
+      },
+      "/health"
+     ]
+    ]
+   }
+  },
+  "MetricsUrl": {
+   "Description": "Metrics endpoint URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "TTSApi21666BA1"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "TTSApiDeploymentStageprodC787A0FC"
+      },
+      "/metrics"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "environment": "dev",
+  "region": "us-east-1",
+  "lambda": {
+    "memorySize": 512,
+    "timeout": 30,
+    "logRetention": 7
+  },
+  "apiGateway": {
+    "throttling": {
+      "rateLimit": 100,
+      "burstLimit": 200
+    },
+    "quota": {
+      "limit": 10000,
+      "period": "MONTH"
+    }
+  },
+  "s3": {
+    "lifecycleDays": 7,
+    "removalPolicy": "DESTROY"
+  },
+  "elasticache": {
+    "nodeType": "cache.t3.micro",
+    "numNodes": 1
+  },
+  "cloudfront": {
+    "priceClass": "PriceClass_100"
+  }
+}

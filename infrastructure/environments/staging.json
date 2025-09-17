@@ -1,0 +1,30 @@
+{
+  "environment": "staging",
+  "region": "us-east-1",
+  "lambda": {
+    "memorySize": 1024,
+    "timeout": 30,
+    "logRetention": 14
+  },
+  "apiGateway": {
+    "throttling": {
+      "rateLimit": 500,
+      "burstLimit": 1000
+    },
+    "quota": {
+      "limit": 50000,
+      "period": "MONTH"
+    }
+  },
+  "s3": {
+    "lifecycleDays": 14,
+    "removalPolicy": "RETAIN"
+  },
+  "elasticache": {
+    "nodeType": "cache.t3.small",
+    "numNodes": 1
+  },
+  "cloudfront": {
+    "priceClass": "PriceClass_100"
+  }
+}

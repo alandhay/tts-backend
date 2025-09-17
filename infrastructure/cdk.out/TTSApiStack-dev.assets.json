@@ -1,0 +1,66 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200": {
+      "displayName": "TTSApiStack-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider Code",
+      "source": {
+        "path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "043309319786-us-east-1-55196a78": {
+          "bucketName": "cdk-hnb659fds-assets-043309319786-us-east-1",
+          "objectKey": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::043309319786:role/cdk-hnb659fds-file-publishing-role-043309319786-us-east-1"
+        }
+      }
+    },
+    "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6": {
+      "displayName": "TTSApiStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider Code",
+      "source": {
+        "path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "043309319786-us-east-1-2eb74088": {
+          "bucketName": "cdk-hnb659fds-assets-043309319786-us-east-1",
+          "objectKey": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::043309319786:role/cdk-hnb659fds-file-publishing-role-043309319786-us-east-1"
+        }
+      }
+    },
+    "2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d": {
+      "displayName": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Code",
+      "source": {
+        "path": "asset.2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "043309319786-us-east-1-9a5e4d39": {
+          "bucketName": "cdk-hnb659fds-assets-043309319786-us-east-1",
+          "objectKey": "2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::043309319786:role/cdk-hnb659fds-file-publishing-role-043309319786-us-east-1"
+        }
+      }
+    },
+    "6e14d19b6d62a6bc4a09b06aeff348fc6eb3b6bcbab129a963d414686475696d": {
+      "displayName": "TTSApiStack-dev Template",
+      "source": {
+        "path": "TTSApiStack-dev.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "043309319786-us-east-1-9fe2894f": {
+          "bucketName": "cdk-hnb659fds-assets-043309319786-us-east-1",
+          "objectKey": "6e14d19b6d62a6bc4a09b06aeff348fc6eb3b6bcbab129a963d414686475696d.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::043309319786:role/cdk-hnb659fds-file-publishing-role-043309319786-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

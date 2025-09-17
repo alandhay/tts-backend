@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS API Service - Test Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-microphone-alt"></i> TTS API Service</h1>
+                <p>Test your Text-to-Speech API with real-time audio generation</p>
+            </div>
+            <div class="status-indicator">
+                <span id="connection-status" class="status-dot offline"></span>
+                <span id="connection-text">Disconnected</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Configuration Panel -->
+            <section class="config-panel">
+                <h2><i class="fas fa-cog"></i> API Configuration</h2>
+                <div class="config-grid">
+                    <div class="config-group">
+                        <label for="api-endpoint">API Endpoint</label>
+                        <input type="url" id="api-endpoint"
+                            placeholder="https://your-api-gateway-url.amazonaws.com/prod">
+                    </div>
+                    <div class="config-group">
+                        <label for="api-key">API Key</label>
+                        <div class="input-with-button">
+                            <input type="password" id="api-key" placeholder="Enter your API key">
+                            <button type="button" id="toggle-key-visibility" class="toggle-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="config-group">
+                        <button id="test-connection" class="btn btn-secondary">
+                            <i class="fas fa-plug"></i> Test Connection
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TTS Request Panel -->
+            <section class="tts-panel">
+                <h2><i class="fas fa-comment-alt"></i> Text-to-Speech Request</h2>
+
+                <div class="input-section">
+                    <label for="text-input">Text to Convert</label>
+                    <textarea id="text-input" placeholder="Enter the text you want to convert to speech..."
+                        maxlength="3000"></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span> / 3000 characters
+                    </div>
+                </div>
+
+                <div class="options-grid">
+                    <!-- Voice Options -->
+                    <div class="option-group">
+                        <h3><i class="fas fa-user"></i> Voice Settings</h3>
+                        <div class="option-row">
+                            <label for="voice-type">Voice Type</label>
+                            <select id="voice-type">
+                                <option value="neural">Neural (High Quality)</option>
+                                <option value="standard">Standard</option>
+                            </select>
+                        </div>
+                        <div class="option-row">
+                            <label for="voice-gender">Gender</label>
+                            <select id="voice-gender">
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="neutral">Neutral</option>
+                            </select>
+                        </div>
+                        <div class="option-row">
+                            <label for="voice-quality">Quality</label>
+                            <select id="voice-quality">
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="option-row">
+                            <label for="voice-tone">Tone</label>
+                            <select id="voice-tone">
+                                <option value="friendly">Friendly</option>
+                                <option value="professional">Professional</option>
+                                <option value="casual">Casual</option>
+                                <option value="formal">Formal</option>
+                            </select>
+                        </div>
+                        <div class="option-row">
+                            <label for="voice-emotion">Emotion</label>
+                            <select id="voice-emotion">
+                                <option value="neutral">Neutral</option>
+                                <option value="happy">Happy</option>
+                                <option value="calm">Calm</option>
+                                <option value="excited">Excited</option>
+                                <option value="sad">Sad</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Output Options -->
+                    <div class="option-group">
+                        <h3><i class="fas fa-file-audio"></i> Output Settings</h3>
+                        <div class="option-row">
+                            <label for="output-format">Format</label>
+                            <select id="output-format">
+                                <option value="mp3">MP3</option>
+                                <option value="wav">WAV</option>
+                                <option value="ogg">OGG</option>
+                            </select>
+                        </div>
+                        <div class="option-row">
+                            <label for="output-delivery">Delivery</label>
+                            <select id="output-delivery">
+                                <option value="link">Download Link</option>
+                                <option value="stream">Stream</option>
+                            </select>
+                        </div>
+                        <div class="option-row">
+                            <label for="output-quality">Audio Quality</label>
+                            <select id="output-quality">
+                                <option value="22kHz">22kHz (High)</option>
+                                <option value="16kHz">16kHz (Medium)</option>
+                                <option value="8kHz">8kHz (Low)</option>
+                                <option value="44kHz">44kHz (Premium)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button id="generate-speech" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Generate Speech
+                    </button>
+                    <button id="clear-form" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel">
+                <h2><i class="fas fa-volume-up"></i> Results</h2>
+
+                <div id="loading-indicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating speech...</p>
+                </div>
+
+                <div id="error-display" class="error-message hidden">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="error-text"></span>
+                </div>
+
+                <div id="success-display" class="success-message hidden">
+                    <div class="result-info">
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Duration:</label>
+                                <span id="audio-duration">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Processing Time:</label>
+                                <span id="processing-time">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Cache Hit:</label>
+                                <span id="cache-hit">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Request ID:</label>
+                                <span id="request-id">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="audio-player">
+                        <audio id="audio-element" controls>
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+
+                    <div class="download-section">
+                        <a id="download-link" href="#" class="btn btn-success" download>
+                            <i class="fas fa-download"></i> Download Audio
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Response Panel -->
+            <section class="response-panel">
+                <h2><i class="fas fa-code"></i> API Response</h2>
+                <div class="response-tabs">
+                    <button class="tab-btn active" data-tab="formatted">Formatted</button>
+                    <button class="tab-btn" data-tab="raw">Raw JSON</button>
+                    <button class="tab-btn" data-tab="curl">cURL</button>
+                </div>
+                <div class="response-content">
+                    <div id="formatted-response" class="tab-content active">
+                        <pre id="formatted-json">No response yet</pre>
+                    </div>
+                    <div id="raw-response" class="tab-content">
+                        <pre id="raw-json">No response yet</pre>
+                    </div>
+                    <div id="curl-command" class="tab-content">
+                        <pre id="curl-text">Configure API endpoint and make a request to see the cURL command</pre>
+                    </div>
+                </div>
+                <button id="copy-response" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 TTS API Service. Built with ❤️ for testing and development.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

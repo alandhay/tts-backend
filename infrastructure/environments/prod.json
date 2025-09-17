@@ -1,0 +1,30 @@
+{
+  "environment": "prod",
+  "region": "us-east-1",
+  "lambda": {
+    "memorySize": 1024,
+    "timeout": 30,
+    "logRetention": 30
+  },
+  "apiGateway": {
+    "throttling": {
+      "rateLimit": 1000,
+      "burstLimit": 2000
+    },
+    "quota": {
+      "limit": 100000,
+      "period": "MONTH"
+    }
+  },
+  "s3": {
+    "lifecycleDays": 30,
+    "removalPolicy": "RETAIN"
+  },
+  "elasticache": {
+    "nodeType": "cache.t3.medium",
+    "numNodes": 2
+  },
+  "cloudfront": {
+    "priceClass": "PriceClass_All"
+  }
+}
