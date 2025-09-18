@@ -147,7 +147,7 @@ class TTSTestInterface {
         this.testConnectionBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
 
         try {
-            const response = await fetch(`${this.apiEndpoint}/health`, {
+            const response = await fetch(`${this.apiEndpoint.replace(/\/$/, '')}/health`, {
                 method: 'GET',
                 headers: {
                     'X-API-Key': this.apiKey,
@@ -188,7 +188,7 @@ class TTSTestInterface {
 
         try {
             const startTime = Date.now();
-            const response = await fetch(`${this.apiEndpoint}/synthesize`, {
+            const response = await fetch(`${this.apiEndpoint.replace(/\/$/, '')}/synthesize`, {
                 method: 'POST',
                 headers: {
                     'X-API-Key': this.apiKey,
@@ -388,7 +388,7 @@ class TTSTestInterface {
 
         const data = JSON.stringify(this.lastRequest, null, 2);
         
-        return `curl -X POST "${this.apiEndpoint}/synthesize" \\
+        return `curl -X POST "${this.apiEndpoint.replace(/\/$/, '')}/synthesize" \\
 ${headers.join(' \\\n')} \\
 -d '${data}'`;
     }

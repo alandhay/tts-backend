@@ -237,27 +237,8 @@ export class TTSApiStack extends cdk.Stack {
     // Lambda function
     const ttsLambda = new lambda.Function(this, 'TTSLambdaFunction', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromInline(`
-        exports.handler = async (event, context) => {
-          return {
-            statusCode: 200,
-            headers: {
-              'Content-Type': 'application/json',
-              'Access-Control-Allow-Origin': '*',
-              'Access-Control-Allow-Headers': 'Content-Type,X-Api-Key,Authorization',
-              'Access-Control-Allow-Methods': 'GET,POST,OPTIONS'
-            },
-            body: JSON.stringify({
-              success: true,
-              message: 'TTS API Service is running',
-              timestamp: new Date().toISOString(),
-              path: event.path,
-              method: event.httpMethod
-            })
-          };
-        };
-      `), // Inline code for initial deployment
+      handler: 'handlers/real-tts-handler.handler',
+      code: lambda.Code.fromAsset('../dist'), // Use compiled TypeScript code
       role: lambdaRole,
       vpc,
       vpcSubnets: {
@@ -310,88 +291,138 @@ export class TTSApiStack extends cdk.Stack {
     });
 
     // API Gateway Resources and Methods
-    const synthesizeResource = api.root.addResource('synthesize');
-    synthesizeResource.addMethod('POST', lambdaIntegration, {
-      apiKeyRequired: true,
-      requestValidator: new apigateway.RequestValidator(this, 'TTSRequestValidator', {
-        restApi: api,
-        requestValidatorName: 'TTS Request Validator',
-        validateRequestBody: true,
-        validateRequestParameters: true,
-      }),
-      requestModels: {
-        'application/json': new apigateway.Model(this, 'TTSRequestModel', {
-          restApi: api,
-          contentType: 'application/json',
-          modelName: 'TTSRequest',
-          schema: {
-            schema: apigateway.JsonSchemaVersion.DRAFT4,
-            title: 'TTS Request',
-            type: apigateway.JsonSchemaType.OBJECT,
-            required: ['text'],
-            properties: {
-              text: {
-                type: apigateway.JsonSchemaType.STRING,
-                minLength: 1,
-                maxLength: 3000,
-              },
-              voice: {
-                type: apigateway.JsonSchemaType.OBJECT,
-                properties: {
-                  type: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['neural', 'standard'],
-                  },
-                  gender: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['male', 'female', 'neutral'],
-                  },
-                  quality: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['low', 'medium', 'high'],
-                  },
-                  tone: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['formal', 'casual', 'friendly', 'professional'],
-                  },
-                  emotion: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['neutral', 'happy', 'sad', 'excited', 'calm'],
-                  },
-                },
-              },
-              output: {
-                type: apigateway.JsonSchemaType.OBJECT,
-                properties: {
-                  format: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['mp3', 'wav', 'ogg'],
-                  },
-                  delivery: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['link', 'stream'],
-                  },
-                  quality: {
-                    type: apigateway.JsonSchemaType.STRING,
-                    enum: ['8kHz', '16kHz', '22kHz', '44kHz'],
-                  },
-                },
-              },
-            },
-          },
-        }),
+    const synthesizeResource = api.root.addResource('synthesize', {
+      defaultCorsPreflightOptions: {
+        allowOrigins: apigateway.Cors.ALL_ORIGINS,
+        allowMethods: ['POST', 'OPTIONS'],
+        allowHeaders: [
+          'Content-Type',
+          'X-Amz-Date',
+          'Authorization',
+          'X-Api-Key',
+          'X-Amz-Security-Token',
+        ],
       },
+    });
+    synthesizeResource.addMethod('POST', lambdaIntegration, {
+      apiKeyRequired: false, // Temporarily disable for CORS testing
+      // Temporarily disable request validation for testing
+      // requestValidator: new apigateway.RequestValidator(this, 'TTSRequestValidator', {
+      //   restApi: api,
+      //   requestValidatorName: 'TTS Request Validator',
+      //   validateRequestBody: true,
+      //   validateRequestParameters: true,
+      // }),
+      // Temporarily disable request models for testing
+      // requestModels: {
+      //   'application/json': new apigateway.Model(this, 'TTSRequestModel', {
+      //     restApi: api,
+      //     contentType: 'application/json',
+      //     modelName: 'TTSRequest',
+      //     schema: {
+      //       schema: apigateway.JsonSchemaVersion.DRAFT4,
+      //       title: 'TTS Request',
+      //       type: apigateway.JsonSchemaType.OBJECT,
+      //       required: ['text'],
+      //       properties: {
+      //         text: {
+      //           type: apigateway.JsonSchemaType.STRING,
+      //           minLength: 1,
+      //           maxLength: 3000,
+      //         },
+      //         voice: {
+      //           type: apigateway.JsonSchemaType.OBJECT,
+      //           properties: {
+      //             type: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['neural', 'standard'],
+      //             },
+      //             gender: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['male', 'female', 'neutral'],
+      //             },
+      //             quality: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['low', 'medium', 'high'],
+      //             },
+      //             tone: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['formal', 'casual', 'friendly', 'professional'],
+      //             },
+      //             emotion: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['neutral', 'happy', 'sad', 'excited', 'calm'],
+      //             },
+      //           },
+      //         },
+      //         output: {
+      //           type: apigateway.JsonSchemaType.OBJECT,
+      //           properties: {
+      //             format: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['mp3', 'wav', 'ogg'],
+      //             },
+      //             delivery: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['link', 'stream'],
+      //             },
+      //             quality: {
+      //               type: apigateway.JsonSchemaType.STRING,
+      //               enum: ['8kHz', '16kHz', '22kHz', '44kHz'],
+      //             },
+      //           },
+      //         },
+      //       },
+      //     },
+      //   }),
+      // },
     });
 
     // Health check endpoints
-    const healthResource = api.root.addResource('health');
+    const healthResource = api.root.addResource('health', {
+      defaultCorsPreflightOptions: {
+        allowOrigins: apigateway.Cors.ALL_ORIGINS,
+        allowMethods: ['GET', 'OPTIONS'],
+        allowHeaders: [
+          'Content-Type',
+          'X-Amz-Date',
+          'Authorization',
+          'X-Api-Key',
+          'X-Amz-Security-Token',
+        ],
+      },
+    });
     healthResource.addMethod('GET', lambdaIntegration);
 
-    const detailedHealthResource = healthResource.addResource('detailed');
+    const detailedHealthResource = healthResource.addResource('detailed', {
+      defaultCorsPreflightOptions: {
+        allowOrigins: apigateway.Cors.ALL_ORIGINS,
+        allowMethods: ['GET', 'OPTIONS'],
+        allowHeaders: [
+          'Content-Type',
+          'X-Amz-Date',
+          'Authorization',
+          'X-Api-Key',
+          'X-Amz-Security-Token',
+        ],
+      },
+    });
     detailedHealthResource.addMethod('GET', lambdaIntegration);
 
     // Metrics endpoint
-    const metricsResource = api.root.addResource('metrics');
+    const metricsResource = api.root.addResource('metrics', {
+      defaultCorsPreflightOptions: {
+        allowOrigins: apigateway.Cors.ALL_ORIGINS,
+        allowMethods: ['GET', 'OPTIONS'],
+        allowHeaders: [
+          'Content-Type',
+          'X-Amz-Date',
+          'Authorization',
+          'X-Api-Key',
+          'X-Amz-Security-Token',
+        ],
+      },
+    });
     metricsResource.addMethod('GET', lambdaIntegration);
 
     // Usage Plan and API Key

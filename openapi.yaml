@@ -1,0 +1,554 @@
+openapi: 3.0.3
+info:
+  title: Text-to-Speech API Service
+  description: |
+    High-quality text-to-speech synthesis service powered by AWS Polly with intelligent caching and global CDN delivery.
+    
+    ## Features
+    - Neural and standard voice synthesis
+    - Multiple audio formats (MP3, WAV, OGG)
+    - Intelligent caching for performance
+    - Global CDN delivery via CloudFront
+    - Real-time health monitoring
+    - Comprehensive error handling
+    
+    ## Authentication
+    Currently configured for testing without authentication. Production deployment will require API key authentication.
+  version: 1.0.0
+  contact:
+    name: TTS API Support
+    url: https://d1wwq63wx6asif.cloudfront.net
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://babxb68ln5.execute-api.us-east-1.amazonaws.com/prod
+    description: Production server
+  - url: http://localhost:3001
+    description: Local development server
+
+paths:
+  /health:
+    get:
+      summary: Health Check
+      description: Check the service health status and availability of all components
+      operationId: getHealth
+      tags:
+        - Monitoring
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                success: true
+                healthy: true
+                timestamp: "2025-09-18T21:54:32.123Z"
+                request_id: "abc123-def456"
+                services:
+                  api:
+                    healthy: true
+                    latency: 5
+                  polly:
+                    healthy: true
+                    region: "us-east-1"
+                    lastCheck: "2025-09-18T21:54:32.123Z"
+                  s3:
+                    healthy: true
+                    bucket: "tts-audio-files-dev-043309319786"
+                    region: "us-east-1"
+        '503':
+          description: Service is unhealthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /health/detailed:
+    get:
+      summary: Detailed Health Check
+      description: Get comprehensive health information including system metrics
+      operationId: getDetailedHealth
+      tags:
+        - Monitoring
+      responses:
+        '200':
+          description: Detailed health information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DetailedHealthResponse'
+        '503':
+          description: Service is unhealthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /metrics:
+    get:
+      summary: System Metrics
+      description: Get system performance metrics and statistics
+      operationId: getMetrics
+      tags:
+        - Monitoring
+      responses:
+        '200':
+          description: System metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsResponse'
+              example:
+                success: true
+                timestamp: "2025-09-18T21:54:32.123Z"
+                request_id: "abc123-def456"
+                uptime: 3600.5
+                memory:
+                  used: 95
+                  total: 128
+                  external: 12
+                requests:
+                  totalRequests: 1250
+                  successfulRequests: 1200
+                  failedRequests: 50
+                  averageLatency: 850
+                cache:
+                  hitRate: "0.75"
+                  totalHits: 900
+                  totalMisses: 300
+
+  /synthesize:
+    post:
+      summary: Text-to-Speech Synthesis
+      description: |
+        Convert text to speech and receive an audio file URL. The service supports various voice types, 
+        emotions, and output formats with intelligent caching for improved performance.
+      operationId: synthesizeSpeech
+      tags:
+        - Text-to-Speech
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SynthesizeRequest'
+            examples:
+              basic:
+                summary: Basic synthesis request
+                value:
+                  text: "Hello world, this is a test of the text-to-speech service!"
+                  voice:
+                    type: "neural"
+                    gender: "female"
+                    quality: "high"
+                  output:
+                    format: "mp3"
+                    quality: "22kHz"
+              advanced:
+                summary: Advanced synthesis with emotion
+                value:
+                  text: "Welcome to our advanced text-to-speech service. We hope you enjoy the high-quality audio generation."
+                  voice:
+                    type: "neural"
+                    gender: "male"
+                    quality: "high"
+                    tone: "professional"
+                    emotion: "excited"
+                  output:
+                    format: "wav"
+                    delivery: "link"
+                    quality: "44kHz"
+      responses:
+        '200':
+          description: Speech synthesis successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SynthesizeResponse'
+              example:
+                success: true
+                audio_url: "https://d1wwq63wx6asif.cloudfront.net/audio/2025/09/abc123def456.mp3"
+                duration: 3.45
+                cache_hit: false
+                processing_time: 1250
+                request_id: "abc123-def456-ghi789"
+                voice_used:
+                  type: "neural"
+                  gender: "female"
+                  quality: "high"
+                output_config:
+                  format: "mp3"
+                  delivery: "link"
+                  quality: "22kHz"
+        '400':
+          description: Bad request - validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missing_text:
+                  summary: Missing text field
+                  value:
+                    success: false
+                    error:
+                      code: "VALIDATION_ERROR"
+                      message: "Text field is required and must be a string"
+                text_too_long:
+                  summary: Text exceeds maximum length
+                  value:
+                    success: false
+                    error:
+                      code: "VALIDATION_ERROR"
+                      message: "Text exceeds maximum length of 3000 characters"
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                success: false
+                error:
+                  code: "TTS_GENERATION_FAILED"
+                  message: "Speech synthesis failed"
+
+components:
+  schemas:
+    SynthesizeRequest:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          description: Text to convert to speech
+          minLength: 1
+          maxLength: 3000
+          example: "Hello world, this is a test of the text-to-speech service!"
+        voice:
+          $ref: '#/components/schemas/VoiceParameters'
+        output:
+          $ref: '#/components/schemas/OutputParameters'
+
+    VoiceParameters:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [neural, standard]
+          default: neural
+          description: Voice synthesis engine type
+        gender:
+          type: string
+          enum: [male, female, neutral]
+          default: female
+          description: Voice gender preference
+        quality:
+          type: string
+          enum: [low, medium, high]
+          default: high
+          description: Voice quality level
+        tone:
+          type: string
+          enum: [formal, casual, friendly, professional]
+          default: friendly
+          description: Voice tone style
+        emotion:
+          type: string
+          enum: [neutral, happy, sad, excited, calm]
+          default: neutral
+          description: Voice emotional expression
+
+    OutputParameters:
+      type: object
+      properties:
+        format:
+          type: string
+          enum: [mp3, wav, ogg]
+          default: mp3
+          description: Audio output format
+        delivery:
+          type: string
+          enum: [link, stream]
+          default: link
+          description: Audio delivery method
+        quality:
+          type: string
+          enum: [8kHz, 16kHz, 22kHz, 44kHz]
+          default: 22kHz
+          description: Audio quality/sample rate
+
+    SynthesizeResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+          description: Indicates if the request was successful
+        audio_url:
+          type: string
+          format: uri
+          example: "https://d1wwq63wx6asif.cloudfront.net/audio/2025/09/abc123def456.mp3"
+          description: CDN URL to the generated audio file
+        duration:
+          type: number
+          format: float
+          example: 3.45
+          description: Audio duration in seconds
+        cache_hit:
+          type: boolean
+          example: false
+          description: Whether the audio was served from cache
+        processing_time:
+          type: number
+          format: int32
+          example: 1250
+          description: Processing time in milliseconds
+        request_id:
+          type: string
+          example: "abc123-def456-ghi789"
+          description: Unique request identifier
+        voice_used:
+          $ref: '#/components/schemas/VoiceUsed'
+        output_config:
+          $ref: '#/components/schemas/OutputConfig'
+
+    VoiceUsed:
+      type: object
+      properties:
+        type:
+          type: string
+          example: "neural"
+        gender:
+          type: string
+          example: "female"
+        quality:
+          type: string
+          example: "high"
+
+    OutputConfig:
+      type: object
+      properties:
+        format:
+          type: string
+          example: "mp3"
+        delivery:
+          type: string
+          example: "link"
+        quality:
+          type: string
+          example: "22kHz"
+
+    HealthResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        healthy:
+          type: boolean
+          example: true
+          description: Overall service health status
+        timestamp:
+          type: string
+          format: date-time
+          example: "2025-09-18T21:54:32.123Z"
+        request_id:
+          type: string
+          example: "abc123-def456"
+        services:
+          type: object
+          properties:
+            api:
+              $ref: '#/components/schemas/ServiceHealth'
+            polly:
+              $ref: '#/components/schemas/PollyHealth'
+            s3:
+              $ref: '#/components/schemas/S3Health'
+
+    DetailedHealthResponse:
+      allOf:
+        - $ref: '#/components/schemas/HealthResponse'
+        - type: object
+          properties:
+            lambda:
+              $ref: '#/components/schemas/LambdaInfo'
+            system:
+              $ref: '#/components/schemas/SystemInfo'
+            environment:
+              $ref: '#/components/schemas/EnvironmentInfo'
+
+    ServiceHealth:
+      type: object
+      properties:
+        healthy:
+          type: boolean
+          example: true
+        latency:
+          type: number
+          example: 5
+
+    PollyHealth:
+      allOf:
+        - $ref: '#/components/schemas/ServiceHealth'
+        - type: object
+          properties:
+            region:
+              type: string
+              example: "us-east-1"
+            lastCheck:
+              type: string
+              format: date-time
+              example: "2025-09-18T21:54:32.123Z"
+
+    S3Health:
+      allOf:
+        - $ref: '#/components/schemas/ServiceHealth'
+        - type: object
+          properties:
+            bucket:
+              type: string
+              example: "tts-audio-files-dev-043309319786"
+            region:
+              type: string
+              example: "us-east-1"
+            error:
+              type: string
+              nullable: true
+
+    LambdaInfo:
+      type: object
+      properties:
+        requestId:
+          type: string
+        remainingTime:
+          type: number
+        memoryLimit:
+          type: number
+        memoryUsed:
+          type: number
+
+    SystemInfo:
+      type: object
+      properties:
+        nodeVersion:
+          type: string
+        platform:
+          type: string
+        uptime:
+          type: number
+
+    EnvironmentInfo:
+      type: object
+      properties:
+        audioBucket:
+          type: string
+        cloudFrontDomain:
+          type: string
+        region:
+          type: string
+
+    MetricsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        timestamp:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+        uptime:
+          type: number
+          format: float
+          description: Service uptime in seconds
+        memory:
+          $ref: '#/components/schemas/MemoryMetrics'
+        requests:
+          $ref: '#/components/schemas/RequestMetrics'
+        cache:
+          $ref: '#/components/schemas/CacheMetrics'
+
+    MemoryMetrics:
+      type: object
+      properties:
+        used:
+          type: number
+          description: Used memory in MB
+        total:
+          type: number
+          description: Total memory in MB
+        external:
+          type: number
+          description: External memory in MB
+
+    RequestMetrics:
+      type: object
+      properties:
+        totalRequests:
+          type: number
+        successfulRequests:
+          type: number
+        failedRequests:
+          type: number
+        averageLatency:
+          type: number
+          description: Average latency in milliseconds
+
+    CacheMetrics:
+      type: object
+      properties:
+        hitRate:
+          type: string
+          description: Cache hit rate as a decimal string
+        totalHits:
+          type: number
+        totalMisses:
+          type: number
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              enum: 
+                - MISSING_BODY
+                - INVALID_JSON
+                - VALIDATION_ERROR
+                - TTS_GENERATION_FAILED
+                - PROCESSING_ERROR
+                - INTERNAL_ERROR
+                - HEALTH_CHECK_FAILED
+              example: "VALIDATION_ERROR"
+            message:
+              type: string
+              example: "Text field is required and must be a string"
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication (not currently required for testing)
+
+tags:
+  - name: Text-to-Speech
+    description: Core text-to-speech synthesis operations
+  - name: Monitoring
+    description: Health checks and system monitoring endpoints
+
+externalDocs:
+  description: Complete API Integration Guide
+  url: https://github.com/your-repo/API_SPECIFICATION.md

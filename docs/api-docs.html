@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS API Documentation</title>
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/swagger-ui-dist@5.9.0/swagger-ui.css" />
+    <link rel="icon" type="image/png" href="https://unpkg.com/swagger-ui-dist@5.9.0/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="https://unpkg.com/swagger-ui-dist@5.9.0/favicon-16x16.png" sizes="16x16" />
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            background: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        .quick-links {
+            background: white;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 1200px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .quick-links h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .link-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .link-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+
+        .link-card p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .link-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link-card a:hover {
+            text-decoration: underline;
+        }
+
+        #swagger-ui {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .swagger-ui .topbar {
+            display: none;
+        }
+
+        .swagger-ui .info {
+            margin: 2rem 0;
+        }
+
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .quick-links {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎵 Text-to-Speech API</h1>
+        <p>High-quality speech synthesis powered by AWS Polly</p>
+        <div class="status-badge">✅ Service Online</div>
+    </div>
+
+    <div class="quick-links">
+        <h3>🚀 Quick Start</h3>
+        <div class="links-grid">
+            <div class="link-card">
+                <h4>🧪 Test Interface</h4>
+                <p>Interactive web interface for testing the API</p>
+                <a href="https://d1wwq63wx6asif.cloudfront.net" target="_blank">Open Test Interface →</a>
+            </div>
+            <div class="link-card">
+                <h4>💚 Health Check</h4>
+                <p>Check service status and availability</p>
+                <a href="https://babxb68ln5.execute-api.us-east-1.amazonaws.com/prod/health" target="_blank">View Health Status →</a>
+            </div>
+            <div class="link-card">
+                <h4>📊 System Metrics</h4>
+                <p>View performance metrics and statistics</p>
+                <a href="https://babxb68ln5.execute-api.us-east-1.amazonaws.com/prod/metrics" target="_blank">View Metrics →</a>
+            </div>
+            <div class="link-card">
+                <h4>📋 Integration Guide</h4>
+                <p>Complete specification document</p>
+                <a href="../API_SPECIFICATION.md" target="_blank">View Full Specification →</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="swagger-ui"></div>
+
+    <div class="footer">
+        <p>TTS API Service v1.0.0 | Powered by AWS Polly, Lambda, and CloudFront</p>
+    </div>
+
+    <script src="https://unpkg.com/swagger-ui-dist@5.9.0/swagger-ui-bundle.js"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5.9.0/swagger-ui-standalone-preset.js"></script>
+    <script>
+        // OpenAPI specification embedded directly
+        const spec = {
+            "openapi": "3.0.3",
+            "info": {
+                "title": "Text-to-Speech API Service",
+                "description": "High-quality text-to-speech synthesis service powered by AWS Polly with intelligent caching and global CDN delivery.\n\n## Features\n- Neural and standard voice synthesis\n- Multiple audio formats (MP3, WAV, OGG)\n- Intelligent caching for performance\n- Global CDN delivery via CloudFront\n- Real-time health monitoring\n- Comprehensive error handling\n\n## Authentication\nCurrently configured for testing without authentication. Production deployment will require API key authentication.",
+                "version": "1.0.0",
+                "contact": {
+                    "name": "TTS API Support",
+                    "url": "https://d1wwq63wx6asif.cloudfront.net"
+                },
+                "license": {
+                    "name": "MIT",
+                    "url": "https://opensource.org/licenses/MIT"
+                }
+            },
+            "servers": [
+                {
+                    "url": "https://babxb68ln5.execute-api.us-east-1.amazonaws.com/prod",
+                    "description": "Production server"
+                },
+                {
+                    "url": "http://localhost:3001",
+                    "description": "Local development server"
+                }
+            ],
+            "paths": {
+                "/health": {
+                    "get": {
+                        "summary": "Health Check",
+                        "description": "Check the service health status and availability of all components",
+                        "operationId": "getHealth",
+                        "tags": ["Monitoring"],
+                        "responses": {
+                            "200": {
+                                "description": "Service is healthy",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "$ref": "#/components/schemas/HealthResponse"
+                                        },
+                                        "example": {
+                                            "success": true,
+                                            "healthy": true,
+                                            "timestamp": "2025-09-18T21:54:32.123Z",
+                                            "request_id": "abc123-def456",
+                                            "services": {
+                                                "api": { "healthy": true, "latency": 5 },
+                                                "polly": { "healthy": true, "region": "us-east-1", "lastCheck": "2025-09-18T21:54:32.123Z" },
+                                                "s3": { "healthy": true, "bucket": "tts-audio-files-dev-043309319786", "region": "us-east-1" }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "/synthesize": {
+                    "post": {
+                        "summary": "Text-to-Speech Synthesis",
+                        "description": "Convert text to speech and receive an audio file URL. The service supports various voice types, emotions, and output formats with intelligent caching for improved performance.",
+                        "operationId": "synthesizeSpeech",
+                        "tags": ["Text-to-Speech"],
+                        "requestBody": {
+                            "required": true,
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "$ref": "#/components/schemas/SynthesizeRequest"
+                                    },
+                                    "examples": {
+                                        "basic": {
+                                            "summary": "Basic synthesis request",
+                                            "value": {
+                                                "text": "Hello world, this is a test of the text-to-speech service!",
+                                                "voice": { "type": "neural", "gender": "female", "quality": "high" },
+                                                "output": { "format": "mp3", "quality": "22kHz" }
+                                            }
+                                        },
+                                        "advanced": {
+                                            "summary": "Advanced synthesis with emotion",
+                                            "value": {
+                                                "text": "Welcome to our advanced text-to-speech service. We hope you enjoy the high-quality audio generation.",
+                                                "voice": { "type": "neural", "gender": "male", "quality": "high", "tone": "professional", "emotion": "excited" },
+                                                "output": { "format": "wav", "delivery": "link", "quality": "44kHz" }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "responses": {
+                            "200": {
+                                "description": "Speech synthesis successful",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "$ref": "#/components/schemas/SynthesizeResponse"
+                                        },
+                                        "example": {
+                                            "success": true,
+                                            "audio_url": "https://d1wwq63wx6asif.cloudfront.net/audio/2025/09/abc123def456.mp3",
+                                            "duration": 3.45,
+                                            "cache_hit": false,
+                                            "processing_time": 1250,
+                                            "request_id": "abc123-def456-ghi789",
+                                            "voice_used": { "type": "neural", "gender": "female", "quality": "high" },
+                                            "output_config": { "format": "mp3", "delivery": "link", "quality": "22kHz" }
+                                        }
+                                    }
+                                }
+                            },
+                            "400": {
+                                "description": "Bad request - validation error",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "$ref": "#/components/schemas/ErrorResponse"
+                                        },
+                                        "examples": {
+                                            "missing_text": {
+                                                "summary": "Missing text field",
+                                                "value": {
+                                                    "success": false,
+                                                    "error": {
+                                                        "code": "VALIDATION_ERROR",
+                                                        "message": "Text field is required and must be a string"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "/metrics": {
+                    "get": {
+                        "summary": "System Metrics",
+                        "description": "Get system performance metrics and statistics",
+                        "operationId": "getMetrics",
+                        "tags": ["Monitoring"],
+                        "responses": {
+                            "200": {
+                                "description": "System metrics",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "$ref": "#/components/schemas/MetricsResponse"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "components": {
+                "schemas": {
+                    "SynthesizeRequest": {
+                        "type": "object",
+                        "required": ["text"],
+                        "properties": {
+                            "text": {
+                                "type": "string",
+                                "description": "Text to convert to speech",
+                                "minLength": 1,
+                                "maxLength": 3000,
+                                "example": "Hello world, this is a test of the text-to-speech service!"
+                            },
+                            "voice": {
+                                "type": "object",
+                                "properties": {
+                                    "type": { "type": "string", "enum": ["neural", "standard"], "default": "neural" },
+                                    "gender": { "type": "string", "enum": ["male", "female", "neutral"], "default": "female" },
+                                    "quality": { "type": "string", "enum": ["low", "medium", "high"], "default": "high" },
+                                    "tone": { "type": "string", "enum": ["formal", "casual", "friendly", "professional"], "default": "friendly" },
+                                    "emotion": { "type": "string", "enum": ["neutral", "happy", "sad", "excited", "calm"], "default": "neutral" }
+                                }
+                            },
+                            "output": {
+                                "type": "object",
+                                "properties": {
+                                    "format": { "type": "string", "enum": ["mp3", "wav", "ogg"], "default": "mp3" },
+                                    "delivery": { "type": "string", "enum": ["link", "stream"], "default": "link" },
+                                    "quality": { "type": "string", "enum": ["8kHz", "16kHz", "22kHz", "44kHz"], "default": "22kHz" }
+                                }
+                            }
+                        }
+                    },
+                    "SynthesizeResponse": {
+                        "type": "object",
+                        "properties": {
+                            "success": { "type": "boolean", "example": true },
+                            "audio_url": { "type": "string", "format": "uri", "example": "https://d1wwq63wx6asif.cloudfront.net/audio/2025/09/abc123def456.mp3" },
+                            "duration": { "type": "number", "format": "float", "example": 3.45 },
+                            "cache_hit": { "type": "boolean", "example": false },
+                            "processing_time": { "type": "number", "format": "int32", "example": 1250 },
+                            "request_id": { "type": "string", "example": "abc123-def456-ghi789" },
+                            "voice_used": {
+                                "type": "object",
+                                "properties": {
+                                    "type": { "type": "string", "example": "neural" },
+                                    "gender": { "type": "string", "example": "female" },
+                                    "quality": { "type": "string", "example": "high" }
+                                }
+                            },
+                            "output_config": {
+                                "type": "object",
+                                "properties": {
+                                    "format": { "type": "string", "example": "mp3" },
+                                    "delivery": { "type": "string", "example": "link" },
+                                    "quality": { "type": "string", "example": "22kHz" }
+                                }
+                            }
+                        }
+                    },
+                    "HealthResponse": {
+                        "type": "object",
+                        "properties": {
+                            "success": { "type": "boolean", "example": true },
+                            "healthy": { "type": "boolean", "example": true },
+                            "timestamp": { "type": "string", "format": "date-time" },
+                            "request_id": { "type": "string" },
+                            "services": {
+                                "type": "object",
+                                "properties": {
+                                    "api": { "type": "object", "properties": { "healthy": { "type": "boolean" }, "latency": { "type": "number" } } },
+                                    "polly": { "type": "object", "properties": { "healthy": { "type": "boolean" }, "region": { "type": "string" }, "lastCheck": { "type": "string" } } },
+                                    "s3": { "type": "object", "properties": { "healthy": { "type": "boolean" }, "bucket": { "type": "string" }, "region": { "type": "string" } } }
+                                }
+                            }
+                        }
+                    },
+                    "MetricsResponse": {
+                        "type": "object",
+                        "properties": {
+                            "success": { "type": "boolean", "example": true },
+                            "timestamp": { "type": "string", "format": "date-time" },
+                            "request_id": { "type": "string" },
+                            "uptime": { "type": "number", "format": "float" },
+                            "memory": {
+                                "type": "object",
+                                "properties": {
+                                    "used": { "type": "number" },
+                                    "total": { "type": "number" },
+                                    "external": { "type": "number" }
+                                }
+                            },
+                            "requests": {
+                                "type": "object",
+                                "properties": {
+                                    "totalRequests": { "type": "number" },
+                                    "successfulRequests": { "type": "number" },
+                                    "failedRequests": { "type": "number" },
+                                    "averageLatency": { "type": "number" }
+                                }
+                            },
+                            "cache": {
+                                "type": "object",
+                                "properties": {
+                                    "hitRate": { "type": "string" },
+                                    "totalHits": { "type": "number" },
+                                    "totalMisses": { "type": "number" }
+                                }
+                            }
+                        }
+                    },
+                    "ErrorResponse": {
+                        "type": "object",
+                        "properties": {
+                            "success": { "type": "boolean", "example": false },
+                            "error": {
+                                "type": "object",
+                                "properties": {
+                                    "code": { "type": "string", "enum": ["MISSING_BODY", "INVALID_JSON", "VALIDATION_ERROR", "TTS_GENERATION_FAILED", "PROCESSING_ERROR", "INTERNAL_ERROR"] },
+                                    "message": { "type": "string" }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        window.onload = function() {
+            // Initialize Swagger UI
+            const ui = SwaggerUIBundle({
+                spec: spec,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                plugins: [
+                    SwaggerUIBundle.plugins.DownloadUrl
+                ],
+                layout: "StandaloneLayout",
+                tryItOutEnabled: true,
+                requestInterceptor: (request) => {
+                    // Add CORS headers for browser requests
+                    request.headers['Origin'] = window.location.origin;
+                    return request;
+                },
+                responseInterceptor: (response) => {
+                    return response;
+                }
+            });
+
+            // Add custom styling after initialization
+            setTimeout(() => {
+                // Hide the Swagger UI topbar
+                const topbar = document.querySelector('.swagger-ui .topbar');
+                if (topbar) {
+                    topbar.style.display = 'none';
+                }
+            }, 100);
+        };
+    </script>
+</body>
+</html>

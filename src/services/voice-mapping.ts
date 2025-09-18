@@ -393,11 +393,13 @@ export class VoiceResolver {
     const voice = this.resolveVoice(voiceParams);
     
     return {
+      region: process.env.AWS_REGION || 'us-east-1',
       voiceId: voice.voiceId,
       engine: voice.engine,
       outputFormat: (FORMAT_MAPPING[outputFormat] as 'mp3' | 'pcm' | 'ogg_vorbis') || 'mp3',
       sampleRate: QUALITY_SAMPLE_RATE_MAPPING[outputQuality] || '22050',
-      ssmlTags: this.generateSSMLTags(voiceParams, voice),
+      textType: 'text' as const,
+      // ssmlTags: this.generateSSMLTags(voiceParams, voice), // Removed - not part of PollyConfig
     };
   }
 
