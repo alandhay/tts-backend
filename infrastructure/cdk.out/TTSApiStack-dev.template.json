@@ -1209,7 +1209,8 @@
    "Type": "AWS::Lambda::Function",
    "Properties": {
     "Code": {
-     "ZipFile": "\n        exports.handler = async (event, context) => {\n          return {\n            statusCode: 200,\n            headers: {\n              'Content-Type': 'application/json',\n              'Access-Control-Allow-Origin': '*',\n              'Access-Control-Allow-Headers': 'Content-Type,X-Api-Key,Authorization',\n              'Access-Control-Allow-Methods': 'GET,POST,OPTIONS'\n            },\n            body: JSON.stringify({\n              success: true,\n              message: 'TTS API Service is running',\n              timestamp: new Date().toISOString(),\n              path: event.path,\n              method: event.httpMethod\n            })\n          };\n        };\n      "
+     "S3Bucket": "cdk-hnb659fds-assets-043309319786-us-east-1",
+     "S3Key": "9d3fa47b4c2c7fd0ffa2a30e758658f0df22084832911a50383e02ff4165473e.zip"
     },
     "Environment": {
      "Variables": {
@@ -1243,7 +1244,7 @@
       "CLOUDWATCH_NAMESPACE": "TTS/API"
      }
     },
-    "Handler": "index.handler",
+    "Handler": "handlers/real-tts-handler.handler",
     "MemorySize": 1024,
     "Role": {
      "Fn::GetAtt": [
@@ -1284,7 +1285,10 @@
     "TTSLambdaRole7CB0FE0E"
    ],
    "Metadata": {
-    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaFunction/Resource"
+    "aws:cdk:path": "TTSApiStack-dev/TTSLambdaFunction/Resource",
+    "aws:asset:path": "asset.9d3fa47b4c2c7fd0ffa2a30e758658f0df22084832911a50383e02ff4165473e",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
    }
   },
   "TTSLambdaFunctionLogRetention3CDFB01C": {
@@ -1479,7 +1483,7 @@
     "aws:cdk:path": "TTSApiStack-dev/TTSApi/Account"
    }
   },
-  "TTSApiDeployment11B672C9f07cb1079813c1c8ff9aa75da04df0f2": {
+  "TTSApiDeployment11B672C9d98867fe23a7c813b8804f76f99a76e8": {
    "Type": "AWS::ApiGateway::Deployment",
    "Properties": {
     "Description": "Text-to-Speech API Service",
@@ -1500,9 +1504,7 @@
     "TTSApiOPTIONSF8FBE8B2",
     "TTSApisynthesizeOPTIONSAC5924D6",
     "TTSApisynthesizePOST1BBA89B0",
-    "TTSApisynthesize3AD98B4B",
-    "TTSRequestModel609CEF82",
-    "TTSRequestValidatorA7153E28"
+    "TTSApisynthesize3AD98B4B"
    ],
    "Metadata": {
     "aws:cdk:path": "TTSApiStack-dev/TTSApi/Deployment/Resource",
@@ -1513,7 +1515,7 @@
    "Type": "AWS::ApiGateway::Stage",
    "Properties": {
     "DeploymentId": {
-     "Ref": "TTSApiDeployment11B672C9f07cb1079813c1c8ff9aa75da04df0f2"
+     "Ref": "TTSApiDeployment11B672C9d98867fe23a7c813b8804f76f99a76e8"
     },
     "RestApiId": {
      "Ref": "TTSApi21666BA1"
@@ -1603,7 +1605,7 @@
        "ResponseParameters": {
         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
-        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+        "method.response.header.Access-Control-Allow-Methods": "'POST,OPTIONS'"
        },
        "StatusCode": "204"
       }
@@ -1697,7 +1699,7 @@
   "TTSApisynthesizePOST1BBA89B0": {
    "Type": "AWS::ApiGateway::Method",
    "Properties": {
-    "ApiKeyRequired": true,
+    "ApiKeyRequired": false,
     "AuthorizationType": "NONE",
     "HttpMethod": "POST",
     "Integration": {
@@ -1721,14 +1723,6 @@
        ]
       ]
      }
-    },
-    "RequestModels": {
-     "application/json": {
-      "Ref": "TTSRequestModel609CEF82"
-     }
-    },
-    "RequestValidatorId": {
-     "Ref": "TTSRequestValidatorA7153E28"
     },
     "ResourceId": {
      "Ref": "TTSApisynthesize3AD98B4B"
@@ -1771,7 +1765,7 @@
        "ResponseParameters": {
         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
-        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+        "method.response.header.Access-Control-Allow-Methods": "'GET,OPTIONS'"
        },
        "StatusCode": "204"
       }
@@ -1927,7 +1921,7 @@
        "ResponseParameters": {
         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
-        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+        "method.response.header.Access-Control-Allow-Methods": "'GET,OPTIONS'"
        },
        "StatusCode": "204"
       }
@@ -2086,7 +2080,7 @@
        "ResponseParameters": {
         "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
         "method.response.header.Access-Control-Allow-Origin": "'*'",
-        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+        "method.response.header.Access-Control-Allow-Methods": "'GET,OPTIONS'"
        },
        "StatusCode": "204"
       }
@@ -2213,124 +2207,6 @@
    },
    "Metadata": {
     "aws:cdk:path": "TTSApiStack-dev/TTSApi/Default/metrics/GET/Resource"
-   }
-  },
-  "TTSRequestValidatorA7153E28": {
-   "Type": "AWS::ApiGateway::RequestValidator",
-   "Properties": {
-    "Name": "TTS Request Validator",
-    "RestApiId": {
-     "Ref": "TTSApi21666BA1"
-    },
-    "ValidateRequestBody": true,
-    "ValidateRequestParameters": true
-   },
-   "Metadata": {
-    "aws:cdk:path": "TTSApiStack-dev/TTSRequestValidator/Resource"
-   }
-  },
-  "TTSRequestModel609CEF82": {
-   "Type": "AWS::ApiGateway::Model",
-   "Properties": {
-    "ContentType": "application/json",
-    "Name": "TTSRequest",
-    "RestApiId": {
-     "Ref": "TTSApi21666BA1"
-    },
-    "Schema": {
-     "$schema": "http://json-schema.org/draft-04/schema#",
-     "title": "TTS Request",
-     "type": "object",
-     "required": [
-      "text"
-     ],
-     "properties": {
-      "text": {
-       "type": "string",
-       "minLength": 1,
-       "maxLength": 3000
-      },
-      "voice": {
-       "type": "object",
-       "properties": {
-        "type": {
-         "type": "string",
-         "enum": [
-          "neural",
-          "standard"
-         ]
-        },
-        "gender": {
-         "type": "string",
-         "enum": [
-          "male",
-          "female",
-          "neutral"
-         ]
-        },
-        "quality": {
-         "type": "string",
-         "enum": [
-          "low",
-          "medium",
-          "high"
-         ]
-        },
-        "tone": {
-         "type": "string",
-         "enum": [
-          "formal",
-          "casual",
-          "friendly",
-          "professional"
-         ]
-        },
-        "emotion": {
-         "type": "string",
-         "enum": [
-          "neutral",
-          "happy",
-          "sad",
-          "excited",
-          "calm"
-         ]
-        }
-       }
-      },
-      "output": {
-       "type": "object",
-       "properties": {
-        "format": {
-         "type": "string",
-         "enum": [
-          "mp3",
-          "wav",
-          "ogg"
-         ]
-        },
-        "delivery": {
-         "type": "string",
-         "enum": [
-          "link",
-          "stream"
-         ]
-        },
-        "quality": {
-         "type": "string",
-         "enum": [
-          "8kHz",
-          "16kHz",
-          "22kHz",
-          "44kHz"
-         ]
-        }
-       }
-      }
-     }
-    }
-   },
-   "Metadata": {
-    "aws:cdk:path": "TTSApiStack-dev/TTSRequestModel/Resource"
    }
   },
   "TTSUsagePlan0DEB3045": {
@@ -2507,7 +2383,7 @@
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/31STW/bMAz9Lb2rWpduwK5ushbB1tVwtl4LWmYdNrLkiVSDwPB/HyQncTcUO/G9R1L80kIvPn7WVxew50vT7C4t1XrYCJidgj0/DWgWenjsjVo+u8dyqcpYWzKbWDuUpM2o8lHwJ9QWZ33WCmZvCIS8Owcn8HVdJvMD5A4E93BQZaBXEJwfXjvB4PAcMHVyZIUImG2HTtQGTQwkh7vgY597+K+wdm1A5lHxtR5uotlN1Y5oMqW3ZA6zfOQTuQHGURnrY/McvBM9PARqyRXGIPO6QSckOXmZYm5TzLsRK2IJVMfTct7yUaEFFjJgtqiH82bPMy2TY2kjC4ZREXR6qPx0g2znESY0Kgtd3YAebqMzp5JvcYmhI+Zc3PqW9XffViipWe8UXz8BMwrrIhkFPbXTKfRQIUvRU649w8IYH52oFfbWH/Kp0pAz2wi006fJoEL2MRhM+1X3KFvfJOcRnbzHIhOu8HdElkew1ID4MDn/0e59gza/lMEvhhZLC3nm98k3PKiip2TSHBkdL74HMVs9rIC3tYeQO5xJYSF0OSeBcXzTdWTx3btD/O0qg3+lBkPeQl512g65NuU8ROmjjMr5BvULf3hdfNJf9NXFCxNdhuiEOtTVZP8ACRsQmOIDAAA="
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/31SXW/bMAz8LX1XtS7dgL26yVoE+6jhbH0taJl12NiSIVIJAsP/fZDsxCkQ7Il3JOU7kl7oxeev+u4GDnxrqt1tQ6XuNwJmp+DArz2ahe5fOqOWb/YlX6o8lA2ZTSgtSszNqHBB8A+UDc75OZcxO0Mg5Oy5OYLv6zyG3yBPIHiAo8o97UFw/vDaCnqL54bRycQyETDbFq2oDZrgSY5P3oUuefhvYm1rj8yD4nvdPwSzG9UmNIbcNWSOc3riI3kAxkGZxoXqzTsrun/2VJPNjEHmdYVWSNLjZex5jD1XO1bE4qkMp+Vc8kFhAyxkwGxR9+fNnmdaxsKyCSzoB0XQ6r5w4w1SnEcY0aAaaMsKdP8YrDlJXuIcfUvMSZzvX4EZhXUWg2pczfqnqwuUaN5ZBR3V4yl0XyBL1lHSnmFmjAtW1Aq7xh3TqeKQM9sI1ONPk0CB7II3GPerfqFsXRWLEzpVJ5ER/2WoMW8g+b9OfuBRZR3FED0lNF3vAGK2ul8Bb0sHPqnNJGvAt+lNBMNw4SCwuPaqoY+l3Ls9VejTRGmRcVKydXzzHKQLMijrKtTv/Gm/+KK/6bubdya69cEKtaiLMf4DU9El5q4DAAA="
    },
    "Metadata": {
     "aws:cdk:path": "TTSApiStack-dev/CDKMetadata/Default"

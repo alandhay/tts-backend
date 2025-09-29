@@ -23,7 +23,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::043309319786:role/cdk-hnb659fds-deploy-role-043309319786-us-east-1",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::043309319786:role/cdk-hnb659fds-cfn-exec-role-043309319786-us-east-1",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-043309319786-us-east-1/6e14d19b6d62a6bc4a09b06aeff348fc6eb3b6bcbab129a963d414686475696d.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-043309319786-us-east-1/821c18472e41868672bd484a2bc5e1dd3223292f0bb48e0acad4dbd10541fb45.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -367,7 +367,7 @@
         "/TTSApiStack-dev/TTSApi/Deployment/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "TTSApiDeployment11B672C9f07cb1079813c1c8ff9aa75da04df0f2"
+            "data": "TTSApiDeployment11B672C9d98867fe23a7c813b8804f76f99a76e8"
           }
         ],
         "/TTSApiStack-dev/TTSApi/DeploymentStage.prod/Resource": [
@@ -506,18 +506,6 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "TTSApimetricsGET1E0FA67C"
-          }
-        ],
-        "/TTSApiStack-dev/TTSRequestValidator/Resource": [
-          {
-            "type": "aws:cdk:logicalId",
-            "data": "TTSRequestValidatorA7153E28"
-          }
-        ],
-        "/TTSApiStack-dev/TTSRequestModel/Resource": [
-          {
-            "type": "aws:cdk:logicalId",
-            "data": "TTSRequestModel609CEF82"
           }
         ],
         "/TTSApiStack-dev/TTSUsagePlan/Resource": [
